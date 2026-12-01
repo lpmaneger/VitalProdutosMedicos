@@ -603,7 +603,7 @@
             <li class="js-hours-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span class="js-hours"></span></li>
           </ul>
           <iframe class="map" title="Mapa: Vital Produtos Médicos, Av. Porto Alegre, 3004, Sorriso - MT" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-            src="https://maps.google.com/maps?q=Avenida%20Porto%20Alegre%2C%203004%2C%20Centro%20Norte%2C%20Sorriso%20-%20MT%2C%2078890-162&z=16&output=embed"></iframe>
+            src="https://maps.google.com/maps?q=-12.5422419,-55.7247124&z=17&hl=pt-BR&output=embed"></iframe>
         </div>
 
         <form id="quoteForm" class="reveal" novalidate>
@@ -682,6 +682,7 @@
       whatsapp: "5566999050176",              // DDI + DDD + número, só dígitos
       phone:    "(66) 99905-0176",
       address:  "Av. Porto Alegre, 3004 - Centro Norte, Sorriso - MT, 78890-162",
+      mapsUrl:  "https://www.google.com/maps/place/Vital+Produtos+M%C3%A9dicos+E+Hospitalares/@-12.5422375,-55.7268776,17z/data=!4m6!3m5!1s0x93a0b311c6b7398d:0xdc9c9966aa03bee7!8m2!3d-12.5422419!4d-55.7247124?hl=pt-BR",
       hours:    "",                           // ex.: "Seg a sex, 8h às 18h · Sáb, 8h às 12h" (vazio = oculto)
       cnpj:     "CNPJ: 28.159.664/0001-17"                            // ex.: "CNPJ: 00.000.000/0000-00" (vazio = oculto)
     };
@@ -695,7 +696,7 @@
     if (!CONFIG.hours) document.querySelectorAll(".js-hours-row").forEach(el => el.hidden = true);
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    const mapsUrl = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(CONFIG.address);
+    const mapsUrl = CONFIG.mapsUrl;
     document.querySelectorAll(".js-maps").forEach(a => a.href = mapsUrl);
 
     const waLink = msg => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
