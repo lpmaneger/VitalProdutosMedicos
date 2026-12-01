@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Vital Produtos Médicos e Hospitalares | Sorriso - MT</title>
-  <meta name="description" content="Produtos médicos, ortopédicos e de reabilitação em Sorriso - MT. Aluguel de cama hospitalar, cadeira de rodas, muletas e itens de pós-operatório. Como podemos cuidar de você hoje?">
+  <meta name="description" content="Produtos médicos, ortopédicos e de reabilitação em Sorriso - MT. Aluguel de cama hospitalar. Como podemos cuidar de você hoje?">
   <meta name="theme-color" content="#013d52">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -135,22 +135,25 @@
 
     /* Rental */
     .alt { background: var(--bg-alt); }
-    .rental-head { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: end; }
-    .rental { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; margin-top: 44px; }
-    .rent {
-      background: #fff; border-radius: var(--radius); padding: 26px 20px; text-align: center; border: 1px solid var(--line);
-      transition: transform .2s, box-shadow .2s;
+    .rental-grid, .video-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; }
+    .checklist { list-style: none; padding: 0; margin: 24px 0 30px; }
+    .checklist li { display: flex; gap: 12px; margin-bottom: 14px; align-items: flex-start; }
+    .checklist svg { width: 22px; height: 22px; color: var(--teal); flex-shrink: 0; margin-top: 2px; }
+    .bed-card {
+      background: var(--navy); color: #fff; border-radius: 28px; padding: 44px 32px; text-align: center; position: relative; overflow: hidden;
+      background-image: radial-gradient(circle at 1px 1px, rgba(37,176,172,.35) 1.5px, transparent 2px); background-size: 22px 22px;
     }
-    .rent:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
-    .rent .ico { width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 16px; }
-    .rent .ico svg { width: 32px; height: 32px; }
-    .rent h3 { font-size: 1rem; margin-bottom: 6px; }
-    .rent p { font-size: .86rem; color: var(--muted); margin: 0; }
-    .rental-note {
-      margin-top: 28px; background: #fff; border-left: 4px solid var(--teal); border-radius: 12px;
-      padding: 18px 22px; display: flex; gap: 14px; align-items: center; color: var(--navy); font-weight: 500;
-    }
-    .rental-note svg { width: 26px; height: 26px; color: var(--teal); flex-shrink: 0; }
+    .bed-icon { width: 170px; height: 170px; border-radius: 50%; background: #fff; color: var(--teal); display: grid; place-items: center; margin: 0 auto 24px; box-shadow: 0 0 0 12px rgba(37,176,172,.35); }
+    .bed-icon svg { width: 96px; height: 96px; }
+    .bed-card h3 { color: #fff; font-size: 1.5rem; margin-bottom: 4px; }
+    .bed-card p { color: rgba(255,255,255,.8); }
+    .bed-tags { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 8px; }
+    .bed-tags span { background: var(--teal); padding: 6px 14px; border-radius: 999px; font-size: .8rem; font-weight: 600; }
+
+    /* Video */
+    .video-grid { grid-template-columns: .8fr 1.2fr; }
+    .video-wrap { max-width: 360px; margin: 0 auto; width: 100%; border-radius: 26px; overflow: hidden; box-shadow: 0 24px 60px rgba(1,61,82,.22); background: var(--navy); border: 6px solid #fff; }
+    .video-wrap video { width: 100%; height: auto; aspect-ratio: 9 / 16; display: block; background: #000; }
 
     /* Audience */
     .audience { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 48px; }
@@ -259,7 +262,6 @@
 
     /* Responsive */
     @media (max-width: 1060px) {
-      .rental { grid-template-columns: repeat(3, 1fr); }
       .products, .audience { grid-template-columns: repeat(2, 1fr); }
       .strip-grid { grid-template-columns: repeat(2, 1fr); }
       .nav-links { gap: 18px; }
@@ -268,9 +270,8 @@
       section { padding: 64px 0; }
       .hero { padding: 56px 0 72px; }
       .hero::after { width: 420px; height: 420px; right: -200px; bottom: -200px; }
-      .hero-grid, .quote-grid { grid-template-columns: 1fr; gap: 40px; }
+      .hero-grid, .quote-grid, .rental-grid, .video-grid { grid-template-columns: 1fr; gap: 40px; }
       .grid-3, .steps { grid-template-columns: 1fr; }
-      .rental-head { grid-template-columns: 1fr; }
       .nav-links {
         display: none; position: absolute; top: 78px; left: 0; right: 0; background: #fff; flex-direction: column;
         padding: 16px 20px 24px; gap: 4px; border-bottom: 1px solid var(--line); box-shadow: var(--shadow);
@@ -284,8 +285,6 @@
     @media (max-width: 640px) {
       .container { padding: 0 16px; }
       .logo img { height: 40px; }
-      .rental { grid-template-columns: repeat(2, 1fr); gap: 12px; }
-      .rent { padding: 20px 14px; }
       .products, .audience, .strip-grid, .form-row { grid-template-columns: 1fr; }
       .posts { grid-template-columns: 1fr; max-width: 400px; margin-left: auto; margin-right: auto; }
       .form-row { gap: 0; }
@@ -303,6 +302,7 @@
       </a>
       <nav class="nav-links" id="navLinks">
         <a href="#aluguel">Aluguel</a>
+        <a href="#loja">A loja</a>
         <a href="#produtos">Produtos</a>
         <a href="#atendemos">Para quem</a>
         <a href="#como-funciona">Como funciona</a>
@@ -323,13 +323,13 @@
         <div>
           <span class="eyebrow">Produtos médicos e hospitalares em Sorriso - MT</span>
           <h1>Como podemos <em>cuidar de você</em> hoje?</h1>
-          <p class="lead">Produtos para home care, ortopedia, reabilitação e pós-operatório, com venda e aluguel de equipamentos. Atendimento rápido, orientação de verdade e entrega em Sorriso e região.</p>
+          <p class="lead">Produtos para home care, ortopedia, reabilitação e pós-operatório, e aluguel de cama hospitalar. Atendimento rápido, orientação de verdade e entrega em Sorriso e região.</p>
           <div class="hero-ctas">
             <a href="#" class="btn btn-primary js-wa" data-msg="Olá! Gostaria de um orçamento com a Vital.">
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
               Pedir orçamento
             </a>
-            <a href="#aluguel" class="btn btn-outline">Ver aluguel de equipamentos</a>
+            <a href="#aluguel" class="btn btn-outline">Aluguel de cama hospitalar</a>
           </div>
           <ul class="hero-checks">
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 12 5 5L20 7"/></svg>Venda e aluguel</li>
@@ -345,8 +345,8 @@
             <div><strong>Aluguel de cama hospitalar</strong><span>Conforto e segurança em casa</span></div>
           </div>
           <div class="row">
-            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="4" r="1.6"/><path d="M12 6v6h5l2 5"/><path d="M12 9H8"/><path d="M14.5 18.5A5 5 0 1 1 9 11"/></svg></div>
-            <div><strong>Cadeiras de rodas e muletas</strong><span>Mobilidade para o dia a dia</span></div>
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+            <div><strong>Orientação de verdade</strong><span>Ajudamos a escolher o produto certo</span></div>
           </div>
           <div class="row">
             <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="M12 8v6M9 11h6"/></svg></div>
@@ -365,7 +365,7 @@
       <div class="container strip-grid">
         <div class="strip-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>Produtos com procedência</div>
         <div class="strip-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Atendimento ágil</div>
-        <div class="strip-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="m3 9 2.5-5h13L21 9M12 13v4"/></svg>Aluguel de equipamentos</div>
+        <div class="strip-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="m3 9 2.5-5h13L21 9M12 13v4"/></svg>Aluguel de cama hospitalar</div>
         <div class="strip-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Sorriso e região</div>
       </div>
     </div>
@@ -392,7 +392,7 @@
           <article class="card reveal">
             <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg></div>
             <h3>Segurança</h3>
-            <p>Produtos de fabricantes reconhecidos e equipamentos de aluguel revisados e higienizados.</p>
+            <p>Produtos de fabricantes reconhecidos e atendimento responsável, do primeiro contato à entrega.</p>
           </article>
         </div>
       </div>
@@ -407,40 +407,49 @@
 
     <!-- ALUGUEL -->
     <section id="aluguel" class="alt">
-      <div class="container">
-        <div class="rental-head reveal">
-          <div>
-            <span class="eyebrow">Aluguel de equipamentos</span>
-            <h2>Precisa por um período? <em>Alugue</em> com a Vital</h2>
-            <p class="lead" style="margin-bottom:0">Para a recuperação em casa, o pós-operatório ou um familiar que precisa de cuidado. Você usa pelo tempo necessário, sem gastar com a compra.</p>
-          </div>
-          <a href="#" class="btn btn-navy js-wa" data-msg="Olá! Gostaria de saber sobre o aluguel de equipamentos.">Consultar aluguel</a>
+      <div class="container rental-grid">
+        <div class="reveal">
+          <span class="eyebrow">Aluguel de cama hospitalar</span>
+          <h2>Conforto e segurança para <em>cuidar em casa</em></h2>
+          <p class="lead">Para a recuperação após uma cirurgia ou para um familiar que precisa de cuidados. Você usa pelo tempo necessário, sem gastar com a compra.</p>
+          <ul class="checklist">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 12 5 5L20 7"/></svg><span><strong>Pelo tempo que você precisar:</strong> alugue pelo período da recuperação.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 12 5 5L20 7"/></svg><span><strong>Mais conforto para o paciente:</strong> facilita o repouso, a alimentação e a troca de posição.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 12 5 5L20 7"/></svg><span><strong>Mais fácil para quem cuida:</strong> altura e apoio adequados para o cuidador.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 12 5 5L20 7"/></svg><span><strong>Entrega em Sorriso e região.</strong></span></li>
+          </ul>
+          <a href="#" class="btn btn-navy js-wa" data-msg="Olá! Gostaria de saber sobre o aluguel de cama hospitalar.">Consultar disponibilidade e valores</a>
         </div>
-        <div class="rental">
-          <div class="rent reveal">
-            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5v15M22 12v8M2 16h20"/><path d="M2 12h7l3-3h10v3"/><circle cx="6" cy="9" r="2"/></svg></div>
-            <h3>Cama hospitalar</h3><p>Manual ou motorizada, com grades de proteção</p>
-          </div>
-          <div class="rent reveal">
-            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4" r="1.6"/><path d="M12 6v6h5l2 5"/><path d="M12 9H8"/><path d="M14.5 18.5A5 5 0 1 1 9 11"/></svg></div>
-            <h3>Cadeira de rodas</h3><p>Para mobilidade em casa e nos deslocamentos</p>
-          </div>
-          <div class="rent reveal">
-            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h3M9.5 3v18M8 21h3M9.5 9h-2M15 3h3M16.5 3v18M15 21h3M16.5 9h-2"/></svg></div>
-            <h3>Muletas</h3><p>Apoio seguro durante a recuperação</p>
-          </div>
-          <div class="rent reveal">
-            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h6a2 2 0 0 1 2 2v8H7Z"/><path d="M5 13h14v3H5ZM7 16l-1 5M17 16l1 5M17 9h3"/></svg></div>
-            <h3>Cadeira de massagem</h3><p>Alívio e relaxamento no conforto do lar</p>
-          </div>
-          <div class="rent reveal">
-            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="M12 8v6M9 11h6"/></svg></div>
-            <h3>Pós-operatório</h3><p>Equipamentos e apoios para a volta para casa</p>
-          </div>
+        <div class="bed-card reveal" aria-hidden="true">
+          <div class="bed-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5v15M22 12v8M2 16h20"/><path d="M2 12h7l3-3h10v3"/><circle cx="6" cy="9" r="2"/></svg></div>
+          <h3>Cama hospitalar</h3>
+          <p>Aluguel para uso em casa</p>
+          <div class="bed-tags"><span>Recuperação</span><span>Pós-operatório</span><span>Home care</span></div>
         </div>
-        <div class="rental-note reveal">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
-          <span>Entregamos e retiramos o equipamento em Sorriso e região. Consulte disponibilidade, prazos e valores pelo WhatsApp.</span>
+      </div>
+    </section>
+
+    <!-- VÍDEO -->
+    <section id="loja">
+      <div class="container video-grid">
+        <div class="video-wrap reveal">
+          <video controls playsinline preload="none" poster="assets/video-loja-vital-capa.jpg" width="540" height="960">
+            <source src="assets/video-loja-vital.mp4" type="video/mp4">
+            Seu navegador não reproduz vídeos.
+          </video>
+        </div>
+        <div class="reveal">
+          <span class="eyebrow">Conheça a Vital</span>
+          <h2>Venha nos <em>visitar</em></h2>
+          <p class="lead">Veja um pouco da nossa loja e dos serviços que prestamos. Aqui você é atendido por quem entende do assunto e encontra tudo para a sua recuperação.</p>
+          <ul class="checklist">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 12 5 5L20 7"/></svg><span>Av. Porto Alegre, 3004 - Centro Norte, Sorriso - MT</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 12 5 5L20 7"/></svg><span>Atendimento presencial e pelo WhatsApp</span></li>
+          </ul>
+          <div class="hero-ctas" style="margin-top:8px">
+            <a class="btn btn-primary js-maps" target="_blank" rel="noopener">Como chegar</a>
+            <a href="#" class="btn btn-outline js-wa" data-msg="Olá! Vi o vídeo no site e gostaria de atendimento.">Falar no WhatsApp</a>
+          </div>
         </div>
       </div>
     </section>
@@ -460,7 +469,7 @@
           </div>
           <div class="product reveal">
             <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Reabilitação</h3>
-            <ul><li>Andadores e bengalas</li><li>Muletas</li><li>Bolsas térmicas</li><li>Acessórios de fisioterapia</li></ul>
+            <ul><li>Andadores e bengalas</li><li>Faixas e bandas elásticas</li><li>Bolsas térmicas</li><li>Acessórios de fisioterapia</li></ul>
           </div>
           <div class="product reveal">
             <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/><path d="M12 11v6M9 14h6"/></svg>Home care</h3>
@@ -572,8 +581,8 @@
         </div>
         <div class="faq">
           <details class="reveal"><summary>Vocês atendem pessoa física?</summary><p>Sim! Grande parte dos nossos clientes são pacientes, familiares e cuidadores em busca de produtos para home care, reabilitação, ortopedia e pós-operatório.</p></details>
-          <details class="reveal"><summary>Como funciona o aluguel de equipamentos?</summary><p>Alugamos cama hospitalar, cadeira de rodas, muletas, cadeira de massagem e itens de pós-operatório. Fale com a gente pelo WhatsApp para consultar disponibilidade, período mínimo e valores.</p></details>
-          <details class="reveal"><summary>Vocês entregam?</summary><p>Sim. Entregamos em Sorriso e região. Para o aluguel, também fazemos a retirada do equipamento ao final do período.</p></details>
+          <details class="reveal"><summary>Como funciona o aluguel de cama hospitalar?</summary><p>Você aluga a cama pelo período que precisar, para a recuperação em casa ou o cuidado de um familiar. Fale com a gente pelo WhatsApp para consultar disponibilidade, período mínimo e valores.</p></details>
+          <details class="reveal"><summary>Vocês entregam?</summary><p>Sim. Entregamos em Sorriso e região. Consulte as condições pelo WhatsApp.</p></details>
           <details class="reveal"><summary>Não sei qual tamanho ou modelo escolher. Vocês ajudam?</summary><p>Ajudamos sim. Nossa equipe orienta na escolha do produto mais adequado, de acordo com a indicação do seu médico ou fisioterapeuta.</p></details>
           <details class="reveal"><summary>Onde fica a loja?</summary><p>Na Avenida Porto Alegre, 3004, Centro Norte, Sorriso - MT. Você pode passar para conhecer ou pedir pelo WhatsApp.</p></details>
           <details class="reveal"><summary>Quais as formas de pagamento?</summary><p>[Informar: Pix, cartão de crédito e débito, dinheiro…]</p></details>
@@ -636,12 +645,13 @@
       <div class="foot-grid">
         <div>
           <img class="foot-logo" src="assets/logo-vital-completo.png" alt="Vital Produtos Médicos e Hospitalares" width="900" height="242">
-          <p style="margin-top:18px;max-width:340px">Como podemos cuidar de você hoje? Produtos médicos, ortopedia, reabilitação e aluguel de equipamentos em Sorriso - MT.</p>
+          <p style="margin-top:18px;max-width:340px">Como podemos cuidar de você hoje? Produtos médicos, ortopedia, reabilitação e aluguel de cama hospitalar em Sorriso - MT.</p>
         </div>
         <div>
           <h4>Navegação</h4>
           <ul>
-            <li><a href="#aluguel">Aluguel de equipamentos</a></li>
+            <li><a href="#aluguel">Aluguel de cama hospitalar</a></li>
+            <li><a href="#loja">Conheça a loja</a></li>
             <li><a href="#produtos">Produtos</a></li>
             <li><a href="#como-funciona">Como funciona</a></li>
             <li><a href="#contato">Contato</a></li>
@@ -670,8 +680,8 @@
   <script>
     // ====== CONFIGURAÇÃO: dados da Vital ======
     const CONFIG = {
-      whatsapp: "556699050176",              // DDI + DDD + número, só dígitos
-      phone:    "(66) 9905-0176",
+      whatsapp: "5566999050176",              // DDI + DDD + número, só dígitos
+      phone:    "(66) 99905-0176",
       address:  "Av. Porto Alegre, 3004 - Centro Norte, Sorriso - MT, 78890-162",
       hours:    "",                           // ex.: "Seg a sex, 8h às 18h · Sáb, 8h às 12h" (vazio = oculto)
       cnpj:     ""                            // ex.: "CNPJ: 00.000.000/0000-00" (vazio = oculto)

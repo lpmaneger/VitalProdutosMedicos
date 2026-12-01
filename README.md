@@ -4,7 +4,7 @@ Página única (`index.html`) com imagens em `assets/`, sem dependências nem bu
 
 ## Dados editáveis
 No final do `index.html`, bloco `CONFIG`:
-- `whatsapp`: DDI + DDD + número, só dígitos (atual: `556699050176`)
+- `whatsapp`: DDI + DDD + número, só dígitos (atual: `5566999050176`)
 - `phone`, `address`
 - `hours` e `cnpj`: deixe vazio para ocultar
 
