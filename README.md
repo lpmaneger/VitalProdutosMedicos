@@ -1,10 +1,11 @@
 # Vital Produtos Médicos e Hospitalares — Landing page
 
-Página única (`index.html`), sem dependências nem build. Basta abrir no navegador ou hospedar em qualquer serviço estático (GitHub Pages, Netlify, Vercel, Hostinger).
+Página única (`index.html`) com imagens em `assets/`, sem dependências nem build. Basta abrir no navegador ou hospedar em qualquer serviço estático (GitHub Pages, Netlify, Vercel, Hostinger).
 
-## Antes de publicar
-Edite o bloco `CONFIG` no final do `index.html`:
-- `whatsapp`: DDI + DDD + número, só dígitos (ex.: `5511999999999`)
-- `phone`, `email`, `address`, `hours`, `cnpj`
+## Dados editáveis
+No final do `index.html`, bloco `CONFIG`:
+- `whatsapp`: DDI + DDD + número, só dígitos (atual: `556699050176`)
+- `phone`, `address`
+- `hours` e `cnpj`: deixe vazio para ocultar
 
-Revise também as respostas do FAQ marcadas com `[ ]` (região de entrega, pagamento, licitações).
+Pendente: formas de pagamento no FAQ (marcado com `[ ]`).
