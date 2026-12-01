@@ -6,6 +6,5 @@ Página única (`index.html`) com imagens em `assets/`, sem dependências nem bu
 No final do `index.html`, bloco `CONFIG`:
 - `whatsapp`: DDI + DDD + número, só dígitos (atual: `5566999050176`)
 - `phone`, `address`
-- `hours` e `cnpj`: deixe vazio para ocultar
+- `hours` (vazio = oculto) e `cnpj`
 
-Pendente: formas de pagamento no FAQ (marcado com `[ ]`).
